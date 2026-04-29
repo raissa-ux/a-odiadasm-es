@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G30 Dashboard - Plano Mês das Mães</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        g30: {
+                            light: '#ff983f',
+                            DEFAULT: '#ff6600', // Laranja forte característico
+                            dark: '#cc5200',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sidebar-btn.active {
+            background-color: white;
+            color: #ff6600;
+            font-weight: 600;
+            border-left: 4px solid #ff6600;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-g30 text-white flex flex-col shadow-lg z-10 hidden md:flex">
+        <div class="p-6 flex items-center justify-center border-b border-g30-light">
+            <h1 class="text-2xl font-bold tracking-wider"><i class="fas fa-chart-line mr-2"></i>G30 PLAN</h1>
+        </div>
+        <nav class="flex-1 mt-6 space-y-2 px-4">
+            <button onclick="switchTab('visao-geral')" id="btn-visao-geral" class="sidebar-btn active w-full flex items-center p-3 rounded-md transition-colors hover:bg-g30-dark text-left">
+                <i class="fas fa-home w-6"></i> Visão Geral
+            </button>
+            <button onclick="switchTab('pre-venda')" id="btn-pre-venda" class="sidebar-btn w-full flex items-center p-3 rounded-md transition-colors hover:bg-g30-dark text-left">
+                <i class="fas fa-bullhorn w-6"></i> Lançamento & Divulgação
+            </button>
+            <button onclick="switchTab('acoes-mes')" id="btn-acoes-mes" class="sidebar-btn w-full flex items-center p-3 rounded-md transition-colors hover:bg-g30-dark text-left">
+                <i class="fas fa-calendar-alt w-6"></i> Ações do Mês
+            </button>
+            <button onclick="switchTab('brindes')" id="btn-brindes" class="sidebar-btn w-full flex items-center p-3 rounded-md transition-colors hover:bg-g30-dark text-left">
+                <i class="fas fa-gift w-6"></i> Sorteios & Brindes
+            </button>
+            <button onclick="switchTab('pos-venda')" id="btn-pos-venda" class="sidebar-btn w-full flex items-center p-3 rounded-md transition-colors hover:bg-g30-dark text-left">
+                <i class="fas fa-users w-6"></i> Pós-Venda & Resgate
+            </button>
+        </nav>
+        <div class="p-4 border-t border-g30-light text-xs text-center opacity-80">
+            Campanha Mês das Mães © 2026
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed top-0 w-full bg-g30 text-white p-4 flex justify-between items-center z-20 shadow-md">
+        <h1 class="font-bold"><i class="fas fa-chart-line mr-2"></i>G30 PLAN</h1>
+        <select onchange="switchTab(this.value)" class="bg-white text-g30 p-2 rounded text-sm font-semibold border-none outline-none">
+            <option value="visao-geral">Visão Geral</option>
+            <option value="pre-venda">Lançamento & Divulgação</option>
+            <option value="acoes-mes">Ações do Mês</option>
+            <option value="brindes">Sorteios & Brindes</option>
+            <option value="pos-venda">Pós-Venda</option>
+        </select>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-10 pt-20 md:pt-10 bg-slate-50">
+        
+        <!-- HEADER -->
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800">Campanha: Mês das Mães</h2>
+                <p class="text-gray-500 mt-1">Plano de ação estratégico para maximizar vendas e reter clientes.</p>
+            </div>
+            <div class="hidden md:block">
+                <span class="bg-orange-100 text-g30 py-1 px-3 rounded-full text-sm font-semibold border border-orange-200">
+                    <i class="fas fa-circle text-xs mr-1 animate-pulse"></i> Status: Em Planejamento
+                </span>
+            </div>
+        </header>
+
+        <!-- TAB 1: VISÃO GERAL -->
+        <section id="visao-geral" class="tab-content active">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-g30">
+                    <h3 class="text-gray-500 text-sm font-semibold uppercase">Foco Principal</h3>
+                    <p class="text-2xl font-bold text-gray-800 mt-2">Mês do Upgrade</p>
+                    <p class="text-sm text-gray-600 mt-1">Focar no conforto e segurança. O mês todo dedicado a trocar o carro da mãe/esposa.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-g30">
+                    <h3 class="text-gray-500 text-sm font-semibold uppercase">Estratégia Chave</h3>
+                    <p class="text-2xl font-bold text-gray-800 mt-2">Bônus de Fechamento</p>
+                    <p class="text-sm text-gray-600 mt-1">Condições especiais (transferência, tanque cheio) + Uma experiência inesquecível na entrega.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-g30">
+                    <h3 class="text-gray-500 text-sm font-semibold uppercase">Retenção</h3>
+                    <p class="text-2xl font-bold text-gray-800 mt-2">Resgate da Carteira</p>
+                    <p class="text-sm text-gray-600 mt-1">Focar nos clientes que compraram há mais de 2 anos para propor a troca do veículo.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-xl font-bold mb-4 text-g30"><i class="fas fa-map-signs mr-2"></i> O Caminho do Sucesso</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-orange-100 text-g30 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Abertura Oficial (A partir de 04/05)</h4>
+                            <p class="text-gray-600 text-sm">Lançamento direto do "Feirão Mês das Mães". Destaque para as facilidades de financiamento e super avaliação do usado.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-orange-100 text-g30 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Semanas de Vendas (Maio Inteiro)</h4>
+                            <p class="text-gray-600 text-sm">Convites para Test Drive com café da manhã especial aos sábados. Foco em mostrar carros familiares (SUVs, sedans automáticos).</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-orange-100 text-g30 rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4 shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Entrega Emocional e Pós-Venda</h4>
+                            <p class="text-gray-600 text-sm">Transformar a entrega da chave em um momento marcante (com flores ou presentes) e buscar indicações imediatas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: PRÉ-VENDA E DIVULGAÇÃO -->
+        <section id="pre-venda" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Divulgação Automotiva (A partir de 04/05)</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Roteiro de Antecipação -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-3 flex items-center"><i class="fab fa-instagram text-pink-600 mr-2"></i> Roteiro de Divulgação (Redes Sociais)</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>04/05 (Segunda):</strong> Lançamento do "Mês das Mães". Post: "Ela merece mais conforto e segurança. Conheça as condições especiais deste mês para trocar o carro da sua mãe/esposa."</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>06/05 (Quarta):</strong> Vídeo Review. Mostrar um carro automático/SUV destacando porta-malas, segurança para crianças e conforto. "O carro dos sonhos dela está aqui".</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>08/05 (Sexta):</strong> Convite para Sábado. "Neste sábado, venha tomar um café da manhã especial de Dia das Mães com a gente e fazer um test drive. Fechou negócio, leva tanque cheio!"</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>Ação de Engajamento:</strong> Batalha de carros nos stories: "Qual a sua mãe prefere? (A) SUV Espaçoso (B) Hatch Compacto Automático".</li>
+                    </ul>
+                </div>
+
+                <!-- Scripts WhatsApp -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-3 flex items-center"><i class="fab fa-whatsapp text-green-500 mr-2"></i> Scripts Prontos para WhatsApp</h3>
+                    
+                    <div class="bg-gray-50 p-4 rounded-md mb-3 border-l-4 border-g30">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Script: Abordagem Maridos/Filhos</p>
+                        <p class="text-sm italic text-gray-700">"Fala [Nome]! Tudo bem? Estamos começando hoje o Mês das Mães aqui na loja. Sei que vocês prezam muito pela segurança e conforto da família, então separei umas opções de carros automáticos que acabaram de chegar com uma taxa especial para este mês. Já pensou em surpreender a esposa com a chave de um carro novo? Posso te mandar as fotos?"</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-md border-l-4 border-g30">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Script: Convite Test Drive Mães (Status/Lista)</p>
+                        <p class="text-sm italic text-gray-700">"Mãe, você passa horas no trânsito e merece conforto! 🚗✨ Neste Mês das Mães, estamos com bônus na avaliação do seu usado e transferência grátis. Venha tomar um café com a gente neste sábado e fazer um test drive no seu próximo carro!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: AÇÕES DO MÊS -->
+        <section id="acoes-mes" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Cronograma Semanal da Loja (Mês Todo)</h2>
+
+            <div class="relative border-l-4 border-orange-200 ml-4 md:ml-6 space-y-8 pb-4">
+                <!-- Semana 1 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 1: Lançamento (04/05 a 10/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Foco total no fim de semana de Dia das Mães.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Lançamento intenso das condições: "Aproveite para fechar e entregar a chave no domingo".</li>
+                            <li>Sábado Especial (09/05): Loja decorada, café da manhã premium.</li>
+                            <li>Nas entregas de veículos desta semana: Preparar um laço gigante e filmar a reação da entrega.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 2 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 2: Semana da Super Avaliação (11/05 a 17/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Estendendo a campanha pós-feriado.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Foco para quem quer usar o carro antigo como entrada.</li>
+                            <li>Gatilho: "Não deu tempo de comprar o presente? Dê um upgrade na garagem com bônus de R$ X na avaliação do seu usado."</li>
+                            <li>Postagens mostrando os carros entregues na semana anterior (Prova Social).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 3 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 3: Foco em Automáticos e SUVs (18/05 a 24/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Destacar a praticidade e o espaço.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Fazer um tour virtual (Live ou IGTV) focado em detalhes que mães amam: Isofix, porta-malas grande, ar-condicionado digital.</li>
+                            <li>Oferta de financiamento: "A primeira parcela é só daqui a 60 dias".</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 4 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 4: Últimos Dias e Fechamento (25/05 a 31/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Agito final do mês.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Sensação de perda: "Últimos dias para garantir a Transferência Grátis + Tanque Cheio do Mês das Mães."</li>
+                            <li>Mutirão de ligações (Call Center da loja) focando nos leads que esfriaram durante o mês.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SORTEIOS E BRINDES -->
+        <section id="brindes" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Condições, Bônus e Entregas Emocionais</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Bônus de Fechamento -->
+                <div class="bg-gradient-to-br from-orange-500 to-orange-700 p-1 rounded-2xl shadow-lg">
+                    <div class="bg-white h-full p-6 rounded-xl">
+                        <div class="w-12 h-12 bg-orange-100 text-g30 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Bônus de Negociação (Opcionais)</h3>
+                        <p class="text-sm text-gray-600 mb-4">Em vez de sorteios (que não funcionam tão bem para carros), ofereça gatilhos de fechamento para quem comprar no mês de Maio.</p>
+                        
+                        <h4 class="font-bold text-sm text-g30 mt-4 mb-2">Cartas na manga para o vendedor:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm p-2 bg-gray-50 rounded border border-gray-100">
+                                <i class="fas fa-file-signature text-blue-500 mr-3 text-lg"></i>
+                                <div>
+                                    <strong>Kit Burocracia Zero</strong><br>
+                                    <span class="text-xs text-gray-500">Transferência e vistoria grátis para negócios fechados no Mês das Mães.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-center text-sm p-2 bg-gray-50 rounded border border-gray-100">
+                                <i class="fas fa-gas-pump text-red-500 mr-3 text-lg"></i>
+                                <div>
+                                    <strong>Tanque Cheio</strong><br>
+                                    <span class="text-xs text-gray-500">O carro já sai pronto para passear com a família no final de semana.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-center text-sm p-2 bg-gray-50 rounded border border-gray-100">
+                                <i class="fas fa-spray-can text-purple-500 mr-3 text-lg"></i>
+                                <div>
+                                    <strong>Estética Automotiva</strong><br>
+                                    <span class="text-xs text-gray-500">Cristalização ou higienização interna profunda como brinde no fechamento.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- A Entrega Perfeita -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">A Entrega Perfeita (Gera Indicação)</h3>
+                    <p class="text-sm text-gray-600 mb-4">Na venda de carros, o "brinde" deve ser focado no encantamento no momento de entregar a chave. Isso gera vídeos para o Instagram e muita prova social.</p>
+                    
+                    <h4 class="font-bold text-sm text-pink-600 mt-4 mb-2">Sugestões de Encantamento:</h4>
+                    <div class="grid grid-cols-1 gap-2 text-sm text-gray-700 mt-3">
+                        <div class="bg-gray-50 p-3 rounded flex items-center border border-gray-100"><i class="fas fa-camera text-g30 mr-3 text-lg"></i> <strong>Revelação com Laço:</strong> Cobrir o carro ou colocar um laço vermelho gigante. Tocar uma música que a cliente goste na hora.</div>
+                        <div class="bg-gray-50 p-3 rounded flex items-center border border-gray-100"><i class="fas fa-spa text-g30 mr-3 text-lg"></i> <strong>Voucher Dia de Beleza:</strong> Parceria com salão. "Comprando o carro, a mãe ganha 1 dia de salão de beleza grátis."</div>
+                        <div class="bg-gray-50 p-3 rounded flex items-center border border-gray-100"><i class="fas fa-fan text-g30 mr-3 text-lg"></i> <strong>Kit Mãe Motorista:</strong> Deixar no banco um aromatizador de carro premium + Chaveiro personalizado da loja + Um lindo buquê de flores.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 5: PÓS-VENDA E RESGATE -->
+        <section id="pos-venda" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Pós-Venda e Resgate de Clientes (Ciclo de Troca)</h2>
+            <p class="text-gray-600 mb-6">No mercado automotivo, quem comprou há 2 ou 3 anos já está no momento ideal para trocar de carro novamente.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pós venda de quem comprou -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-l-4 border-l-blue-500">
+                    <h3 class="font-bold text-lg mb-3 flex items-center text-blue-800"><i class="fas fa-car-side mr-2"></i> Para quem comprou em Maio</h3>
+                    <p class="text-sm text-gray-600 mb-4">Você acabou de fazer uma venda alta. É a hora de pedir indicações enquanto o cliente está eufórico.</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><strong>Ação (3 dias após a entrega):</strong> O vendedor liga: "Oi [Nome], liguei só pra saber como está sendo a experiência com o carro novo. A família gostou?"</li>
+                        <li><strong>Ação (Indicação):</strong> "Se você tiver algum amigo ou parente querendo trocar de carro, me indique! Se eles fecharem, te dou a primeira troca de óleo e filtro de presente."</li>
+                    </ul>
+                </div>
+
+                <!-- Resgate de Livros/Leads -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-l-4 border-l-g30">
+                    <h3 class="font-bold text-lg mb-3 flex items-center text-g30"><i class="fas fa-sync-alt mr-2"></i> Resgate da Carteira (> 2 anos)</h3>
+                    <p class="text-sm text-gray-600 mb-4">Pegue no sistema os clientes que compraram veículos familiares entre 2022 e 2024. É o melhor público para essa campanha.</p>
+                    <div class="bg-orange-50 p-4 rounded text-sm italic text-gray-700 border border-orange-100">
+                        <strong>Script de Mineração:</strong><br>
+                        "Fala [Nome]! Tudo bem? Vi aqui que já faz um tempo que você comprou o [Modelo do carro antigo] com a gente. Como estamos no Mês das Mães, liberamos uma super valorização para quem já é cliente da casa na troca por um carro mais novo ou automático. O que acha de fazermos uma simulação sem compromisso para atualizar a garagem da família?"
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-gray-800 text-white p-6 rounded-xl text-center">
+                <h3 class="text-lg font-bold mb-2">Lembrete de Ouro:</h3>
+                <p class="text-gray-300">"Vender carro é vender sonho e segurança. Transforme a entrega em um evento e o cliente voltará na próxima troca."</p>
+            </div>
+        </section>
+
+        <!-- TAB 2: PRÉ-VENDA E DIVULGAÇÃO -->
+        <section id="pre-venda" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Divulgação (A partir de 04/05)</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Roteiro de Antecipação -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-3 flex items-center"><i class="fab fa-instagram text-pink-600 mr-2"></i> Roteiro de Divulgação (Redes Sociais)</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>04/05 (Segunda):</strong> Lançamento oficial! "O Mês das Mães começou aqui na loja. Venha conferir o que preparamos!" Revele os prêmios do sorteio.</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>06/05 (Quarta):</strong> Foco nos Combos. "Não sabe o que dar? Montamos kits perfeitos." Mostrar o "Brinde Imediato" em vídeo.</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>08/05 (Sexta):</strong> Senso de Urgência. "Últimos dias para garantir o presente da sua mãe sem correria. Estamos abertos amanhã!"</li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <strong>Ação de Engajamento:</strong> Enquetes diárias nos stories a partir do dia 04: "Qual estilo é a sua mãe? (A) Vaidosa (B) Prática". Direcionar produtos baseados nas respostas.</li>
+                    </ul>
+                </div>
+
+                <!-- Scripts WhatsApp -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-3 flex items-center"><i class="fab fa-whatsapp text-green-500 mr-2"></i> Scripts Prontos para WhatsApp</h3>
+                    
+                    <div class="bg-gray-50 p-4 rounded-md mb-3 border-l-4 border-g30">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Script: Contato Direto (Início dia 04/05)</p>
+                        <p class="text-sm italic text-gray-700">"Oi [Nome]! Tudo bem? Passando para avisar que hoje começamos oficialmente nosso Mês das Mães! 🧡 Preparamos uma cesta maravilhosa de sorteio e brindes imediatos nas compras. Quer dar uma olhadinha nas opções que separei antes que o movimento aumente?"</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-md border-l-4 border-g30">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Script: Lista de Transmissão / Status</p>
+                        <p class="text-sm italic text-gray-700">"O Mês das Mães está on! 🚀 Além de presentes incríveis, quem comprar conosco concorre a um Dia de Beleza Completo + ganha um brinde na hora. Clique no link do catálogo ou me chame aqui para garantir o presente sem enfrentar as filas de sábado!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: AÇÕES DO MÊS -->
+        <section id="acoes-mes" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Cronograma Semanal de Ações (Mês Todo)</h2>
+
+            <div class="relative border-l-4 border-orange-200 ml-4 md:ml-6 space-y-8 pb-4">
+                <!-- Semana 1 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 1: Abertura e Data Oficial (04/05 a 10/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">A semana chave do Dia das Mães.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Lançamento intenso nas redes no dia 04/05.</li>
+                            <li>Gatilho de Urgência forte na sexta e no sábado.</li>
+                            <li>Início da entrega de cupons para o Grande Sorteio (que será no final do mês).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 2 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 2: Mães Atrasadas (11/05 a 17/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Semana após o Dia das Mães.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Campanha: "Esqueceu ou não deu tempo? Ainda temos opções!".</li>
+                            <li>Destaque: "Continue comprando para o Sorteio do fim do mês".</li>
+                            <li>Ação de troca de presentes (oportunidade para upsell/vender algo a mais para quem veio trocar).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 3 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 3: Mês das Mães continua (18/05 a 24/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Manter a temperatura da campanha.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Campanha: "Mãe, você também merece. Use seu desconto para se presentear."</li>
+                            <li>Ofertas em categorias específicas (ex: Semana do Calçado / Semana da Bolsa).</li>
+                            <li>Divulgação parcial de quantos cupons já estão na urna.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Semana 4 -->
+                <div class="relative pl-6">
+                    <div class="absolute w-6 h-6 bg-g30 rounded-full -left-[15px] top-1 border-4 border-white"></div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800">Semana 4: Reta Final e Sorteio (25/05 a 31/05)</h3>
+                        <p class="text-sm text-gray-500 mb-3">Fechamento do mês.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Últimos dias para ganhar cupons do sorteio.</li>
+                            <li>Aviso de "Live de Sorteio" nas redes sociais (cria engajamento).</li>
+                            <li>Realização do Sorteio e postagem com a ganhadora da Cesta/Dia de Beleza.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SORTEIOS E BRINDES -->
+        <section id="brindes" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Prêmios, Sorteios e Brindes</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- O Grande Sorteio -->
+                <div class="bg-gradient-to-br from-orange-500 to-orange-700 p-1 rounded-2xl shadow-lg">
+                    <div class="bg-white h-full p-6 rounded-xl">
+                        <div class="w-12 h-12 bg-orange-100 text-g30 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">O Grande Sorteio (Isca Principal)</h3>
+                        <p class="text-sm text-gray-600 mb-4">Mecânica: A cada R$ 100 em compras (ou valor à escolha), o cliente ganha 1 cupom para concorrer no final do mês.</p>
+                        
+                        <h4 class="font-bold text-sm text-g30 mt-4 mb-2">Sugestões de Prêmios para o Sorteio:</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm p-2 bg-gray-50 rounded border border-gray-100">
+                                <i class="fas fa-spa text-pink-500 mr-3 text-lg"></i>
+                                <div>
+                                    <strong>Dia de Beleza Completo</strong><br>
+                                    <span class="text-xs text-gray-500">Parceria com salão: Cabelo, unha, massagem e maquiagem.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-center text-sm p-2 bg-gray-50 rounded border border-gray-100">
+                                <i class="fas fa-shopping-bag text-purple-500 mr-3 text-lg"></i>
+                                <div>
+                                    <strong>Cesta "Super Mãe" Lotada</strong><br>
+                                    <span class="text-xs text-gray-500">Bolsa, perfume importado/nacional bom, cremes, maquiagem e chocolates.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Brindes Imediatos -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xl mb-4">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Compre e Ganhe (Brinde na Hora)</h3>
+                    <p class="text-sm text-gray-600 mb-4">Mecânica: Para incentivar homens (maridos, filhos, namorados) a comprarem, ofereça um mimo que eles possam entregar junto com o presente principal.</p>
+                    
+                    <h4 class="font-bold text-sm text-green-600 mt-4 mb-2">Sugestões de Brindes (Baixo custo, alto valor percebido):</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm text-gray-700 mt-3">
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-100"><i class="fas fa-pump-soap block text-g30 mb-1"></i> Mini Hidratantes</div>
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-100"><i class="fas fa-shopping-bag block text-g30 mb-1"></i> Necessaire Personalizada</div>
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-100"><i class="fas fa-heart block text-g30 mb-1"></i> Sabonetes Artesanais</div>
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-100"><i class="fas fa-spray-can block text-g30 mb-1"></i> Aromatizador de Ambiente</div>
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-100 col-span-2"><i class="fas fa-leaf block text-g30 mb-1"></i> Suculenta/Florzinha com Cartão</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 5: PÓS-VENDA E RESGATE -->
+        <section id="pos-venda" class="tab-content">
+            <h2 class="text-2xl font-bold text-g30 mb-6">Pós-Venda e Resgate do Livro de Clientes</h2>
+            <p class="text-gray-600 mb-6">O maior erro é fazer a ação e esquecer o cliente. Aqui está o plano de fechamento.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pós venda de quem comprou -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-l-4 border-l-blue-500">
+                    <h3 class="font-bold text-lg mb-3 flex items-center text-blue-800"><i class="fas fa-comment-dots mr-2"></i> Para quem comprou na Campanha</h3>
+                    <p class="text-sm text-gray-600 mb-4">Regra número 1: <strong>Cadastrar todos os clientes!</strong> Nome, telefone e data de aniversário.</p>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                        <li><strong>Ação (7 dias após a compra):</strong> Enviar mensagem perguntando se a mãe/esposa gostou do presente. Isso gera confiança extrema.</li>
+                        <li><strong>Ação (Mês Seguinte - Dia dos Namorados):</strong> "Oi [Nome], vi que você comprou presente de Dia das Mães com a gente. Já pensou no presente de Dia dos Namorados? Tenho uma condição especial pra você!"</li>
+                    </ul>
+                </div>
+
+                <!-- Resgate de Livros/Leads -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-l-4 border-l-g30">
+                    <h3 class="font-bold text-lg mb-3 flex items-center text-g30"><i class="fas fa-book mr-2"></i> Resgate do "Livro" (Clientes Inativos)</h3>
+                    <p class="text-sm text-gray-600 mb-4">Momento de pegar o livro/sistema de clientes antigos (leads que não compram há meses) e reativá-los com a desculpa do Dia das Mães.</p>
+                    <div class="bg-orange-50 p-4 rounded text-sm italic text-gray-700 border border-orange-100">
+                        <strong>Script de Resgate:</strong><br>
+                        "Oi [Nome]! Que saudade de te ver por aqui. Estamos no Mês das Mães e eu separei um presente especial para nossas clientes mais antigas: um voucher de R$ X (ou desconto de X%) + um brinde caso nos faça uma visita esta semana. Posso deixar seu brinde reservado?"
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-gray-800 text-white p-6 rounded-xl text-center">
+                <h3 class="text-lg font-bold mb-2">Lembrete de Ouro:</h3>
+                <p class="text-gray-300">"Uma boa campanha não apenas vende produtos em uma data, ela <strong>compra clientes</strong> para o resto do ano."</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            // Esconde todo o conteúdo
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Remove 'active' state de todos os botões no sidebar
+            document.querySelectorAll('.sidebar-btn').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Mostra o conteúdo da tab selecionada
+            document.getElementById(tabId).classList.add('active');
+            
+            // Adiciona classe active no botão correspondente do sidebar
+            const btn = document.getElementById('btn-' + tabId);
+            if(btn) btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
